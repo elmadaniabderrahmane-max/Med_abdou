@@ -1,0 +1,156 @@
+!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الصفحة الطبية - لقويرة عبد الرحمان</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        display: flex;
+        background-color: white;
+        color: black;
+        transition: background 0.3s, color 0.3s;
+    }
+    .dark-mode {
+        background-color: #121212;
+        color: white;
+    }
+    header {
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%;
+        background-color: #007BFF;
+        color: white;
+        padding: 15px;
+        text-align: center;
+        z-index: 1000;
+    }
+    #sidebar {
+        width: 200px;
+        background-color: #f0f8ff;
+        padding: 20px;
+        position: fixed;
+        top: 70px;
+        bottom: 0;
+        overflow-y: auto;
+        border-right: 1px solid #ccc;
+    }
+    #content {
+        margin-right: 220px;
+        padding: 20px;
+        margin-top: 70px;
+    }
+    .article {
+        background: #e8f4ff;
+        padding: 15px;
+        border-radius: 10px;
+        margin-bottom: 15px;
+    }
+    button {
+        padding: 8px 12px;
+        border: none;
+        background-color: #007BFF;
+        color: white;
+        cursor: pointer;
+        border-radius: 5px;
+    }
+    .dark-mode button {
+        background-color: #444;
+    }
+    #contact-form {
+        background: #e8f4ff;
+        padding: 15px;
+        border-radius: 10px;
+    }
+    .whatsapp-icon {
+        position: fixed;
+        bottom: 20px;
+        left: 20px;
+        background-color: #25D366;
+        padding: 10px;
+        border-radius: 50%;
+    }
+    .whatsapp-icon img {
+        width: 40px;
+        height: 40px;
+    }
+    img.profile {
+        width: 120px;
+        border-radius: 50%;
+        margin-bottom: 10px;
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>الصفحة الطبية - لقويرة عبد الرحمان</h1>
+    <button onclick="toggleDarkMode()">تغيير الوضع الليلي</button>
+</header>
+
+<div id="sidebar">
+    <h3>📚 فهرس المواضيع</h3>
+    <ul>
+        <li><a href="#article1">مقدمة عن الأوبئة</a></li>
+        <li><a href="#article2">أشهر الأوبئة في التاريخ</a></li>
+        <li><a href="#article3">طرق الوقاية</a></li>
+        <li><a href="#consult">الاستشارات الطبية</a></li>
+    </ul>
+</div>
+
+<div id="content">
+    <div style="text-align:center;">
+        <img src="https://i.postimg.cc/VSPt6qBg/profile.jpg" alt="صورتك" class="profile">
+        <h2>د. لقويرة عبد الرحمان (طالب طب)</h2>
+        <p>طالب طب سنة أولى بجامعة الجزائر، مهتم بالتثقيف الصحي وتقديم الاستشارات الطبية.</p>
+    </div>
+
+    <div id="article1" class="article">
+        <h3>مقدمة عن الأوبئة</h3>
+        <p>الأوبئة هي انتشار مفاجئ وسريع لمرض ما يؤثر على عدد كبير من الأشخاص في منطقة معينة. 
+        قد تنتج عن فيروسات، بكتيريا أو غيرها من الميكروبات...</p>
+    </div>
+
+    <div id="article2" class="article">
+        <h3>أشهر الأوبئة في التاريخ</h3>
+        <p>من أشهر الأوبئة: الطاعون الأسود في أوروبا، الإنفلونزا الإسبانية، وجائحة كوفيد-19...</p>
+    </div>
+
+    <div id="article3" class="article">
+        <h3>طرق الوقاية</h3>
+        <p>من أهم طرق الوقاية: غسل اليدين بانتظام، ارتداء الكمامة في أماكن الازدحام، التطعيم، 
+        والحفاظ على مسافة آمنة من المرضى...</p>
+    </div>
+
+    <div id="consult" class="article">
+        <h3>💬 الاستشارات الطبية</h3>
+        <form id="contact-form" onsubmit="sendToWhatsApp(event)">
+            <label>اكتب استشارتك:</label><br>
+            <textarea id="consultation" rows="4" style="width:100%;" required></textarea><br><br>
+            <button type="submit">إرسال عبر واتساب</button>
+        </form>
+    </div>
+</div>
+
+<a class="whatsapp-icon" href="https://wa.me/213552231276" target="_blank">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="واتساب">
+</a>
+
+<script>
+function toggleDarkMode() {
+    document.body.classList.toggle("dark-mode");
+}
+
+function sendToWhatsApp(event) {
+    event.preventDefault();
+    var message = document.getElementById("consultation").value;
+    var phone = "213552231276"; // رقمك بالصيغة الدولية
+    var url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+    window.open(url, '_blank');
+}
+</script>
+
+</body>
+</html>
